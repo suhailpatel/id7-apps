@@ -69,7 +69,7 @@ def prepare(check=False):
     print('Store listings checked' if check else 'Store listings prepared')
 
 
-def build_component(directory, app_id):
+def build_component(directory, app_id, language='en'):
     if not re.fullmatch(r'[a-z][a-z0-9_]*', app_id):
         raise SystemExit('Invalid installed app ID')
     directory = (ROOT / directory).resolve()
@@ -87,7 +87,7 @@ def build_component(directory, app_id):
     # Do not share logging IDs with a collision-renamed installation.
     if app_id != PREFIX + source:
         publication['loggingId'] = 'S' + hashlib.sha256(app_id.encode()).hexdigest()[:3].upper()
-    return Path(build.build(source, publication=publication))
+    return Path(build.build(source, language=language, publication=publication))
 
 
 def sha(path):
